@@ -1,0 +1,26 @@
+---
+description: Load local Taste Skill files before frontend UI and redesign work in Beacon Admin.
+alwaysApply: true
+---
+
+# Local Skill Loading
+
+This repository includes Taste Skill files in `skills/`.
+
+Before UI, redesign, image-to-code, motion, or complete-output implementation tasks:
+
+1. Read `skills/llms.txt`.
+2. Choose the relevant skill.
+3. Open the matching `skills/<skill-folder>/SKILL.md`.
+4. Apply only the parts that fit the admin frontend task.
+
+Default choices:
+
+- Existing admin UI improvements: `skills/redesign-skill/SKILL.md`
+- Clean admin/product screens: `skills/minimalist-skill/SKILL.md`
+- Premium visual polish: `skills/soft-skill/SKILL.md`
+- Strict frontend/motion direction: `skills/gpt-tasteskill/SKILL.md`
+- Image-to-code work: `skills/image-to-code-skill/SKILL.md`
+- Complete unabridged code: `skills/output-skill/SKILL.md`
+
+Do not blindly apply `skills/taste-skill/SKILL.md` to routine data tables or CRUD screens; it is primarily for landing pages, portfolios, and redesigns.
