@@ -32,6 +32,11 @@ export type CurrentAdminResponse = {
   permissions: string[];
 };
 
+export type UpdateCurrentAdminRequest = {
+  username?: string | null;
+  fullName?: string | null;
+};
+
 export type AuthUser = {
   adminId: string;
   username: string;

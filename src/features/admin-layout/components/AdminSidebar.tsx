@@ -1,16 +1,10 @@
 import { AdminSidebarHeader } from '@/features/admin-layout/components/AdminSidebarHeader';
 import { AdminSidebarNavigation } from '@/features/admin-layout/components/AdminSidebarNavigation';
-import { AdminUserPanel } from '@/features/admin-layout/components/AdminUserPanel';
 import { selectIsSidebarCollapsed, selectIsSidebarOpen } from '@/features/admin-layout/store/adminLayoutSlice';
-import type { AuthUser } from '@/features/auth/types';
+import { AuthSidebarFooter } from '@/features/auth/components/AuthSidebarFooter';
 import { useAppSelector } from '@/store/hooks';
 
-type AdminSidebarProps = {
-  onLogout: () => void;
-  user: AuthUser | null;
-};
-
-export function AdminSidebar({ onLogout, user }: AdminSidebarProps) {
+export function AdminSidebar() {
   const isSidebarCollapsed = useAppSelector(selectIsSidebarCollapsed);
   const isSidebarOpen = useAppSelector(selectIsSidebarOpen);
 
@@ -26,7 +20,7 @@ export function AdminSidebar({ onLogout, user }: AdminSidebarProps) {
     >
       <AdminSidebarHeader />
       <AdminSidebarNavigation />
-      <AdminUserPanel onLogout={onLogout} user={user} />
+      <AuthSidebarFooter />
     </aside>
   );
 }

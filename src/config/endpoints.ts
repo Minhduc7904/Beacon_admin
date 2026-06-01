@@ -3,6 +3,7 @@ export const API_ENDPOINTS = {
     login: '/v1/admin/auth/login',
     logout: '/v1/admin/auth/logout',
     me: '/v1/admin/auth/me',
+    updateMe: '/v1/admin/auth/me',
     refreshToken: '/v1/admin/auth/refresh-token',
   },
   roles: {
@@ -14,6 +15,17 @@ export const API_ENDPOINTS = {
     togglePermission: (roleId: string) => `/v1/admin/roles/${roleId}/permissions`,
     assignAdmin: (roleId: string) => `/v1/admin/roles/${roleId}/admins`,
   },
+  admins: {
+    list: '/v1/admin/admins',
+    create: '/v1/admin/admins',
+    detail: (id: string) => `/v1/admin/admins/${id}`,
+    update: (id: string) => `/v1/admin/admins/${id}`,
+    delete: (id: string) => `/v1/admin/admins/${id}`,
+  },
+  adminAuditLogs: {
+    list: '/v1/admin/audit-logs',
+    detail: (id: string) => `/v1/admin/audit-logs/${id}`,
+  },
   permissions: {
     list: '/v1/admin/permissions',
     groups: '/v1/admin/permissions/groups',
@@ -22,15 +34,36 @@ export const API_ENDPOINTS = {
     update: (id: string) => `/v1/admin/permissions/${id}`,
     delete: (id: string) => `/v1/admin/permissions/${id}`,
   },
+  posts: {
+    list: '/v1/admin/posts',
+    detail: (id: string) => `/v1/admin/posts/${id}`,
+    update: (id: string) => `/v1/admin/posts/${id}`,
+    softDelete: (id: string) => `/v1/admin/posts/${id}`,
+  },
+  postReports: {
+    list: '/v1/admin/post-reports',
+    create: '/v1/admin/post-reports',
+    detail: (id: string) => `/v1/admin/post-reports/${id}`,
+    update: (id: string) => `/v1/admin/post-reports/${id}`,
+    delete: (id: string) => `/v1/admin/post-reports/${id}`,
+  },
+  statistics: {
+    users: '/v1/admin/statistics/users',
+    admins: '/v1/admin/statistics/admins',
+    adminActivity: '/v1/admin/statistics/admins/activity',
+    posts: '/v1/admin/statistics/posts',
+    recentPosts: '/v1/admin/statistics/posts/recent-10-days',
+    reports: '/v1/admin/statistics/reports',
+  },
   superAdmin: {
     permissionsUpsert: '/v1/admin/super-admin/permissions/upsert',
   },
   users: {
-    list: '/users',
-    create: '/users',
-    detail: (id: string) => `/users/${id}`,
-    update: (id: string) => `/users/${id}`,
-    delete: (id: string) => `/users/${id}`,
+    list: '/v1/admin/users',
+    create: '/v1/admin/users',
+    detail: (id: string) => `/v1/admin/users/${id}`,
+    update: (id: string) => `/v1/admin/users/${id}`,
+    delete: (id: string) => `/v1/admin/users/${id}`,
   },
   settings: {
     app: '/settings/app',

@@ -1,26 +1,17 @@
-import { Outlet, useNavigate } from 'react-router-dom';
-import { APP_ROUTES } from '@/config/routes';
+import { Outlet } from 'react-router-dom';
 import { AdminSidebar } from '@/features/admin-layout/components/AdminSidebar';
 import { AdminSidebarOverlay } from '@/features/admin-layout/components/AdminSidebarOverlay';
 import { AdminTopBar } from '@/features/admin-layout/components/AdminTopBar';
 import { selectIsSidebarCollapsed } from '@/features/admin-layout/store/adminLayoutSlice';
-import { logoutAdmin } from '@/features/auth/store/authSlice';
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useAppSelector } from '@/store/hooks';
 
 export function AdminLayout() {
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
   const isSidebarCollapsed = useAppSelector(selectIsSidebarCollapsed);
-  const user = useAppSelector((state) => state.auth.user);
-
-  const handleLogout = () => {
-    void dispatch(logoutAdmin()).then(() => navigate(APP_ROUTES.login));
-  };
 
   return (
     <div className="min-h-dvh bg-[#f7f6f3] text-stone-950">
       <AdminSidebarOverlay />
-      <AdminSidebar onLogout={handleLogout} user={user} />
+      <AdminSidebar />
 
       <div
         className={[

@@ -1,4 +1,14 @@
-import { KeyRound, LayoutDashboard, ServerCog, ShieldCheck } from 'lucide-react';
+import {
+  FileClock,
+  Flag,
+  KeyRound,
+  LayoutDashboard,
+  MessageSquareText,
+  ServerCog,
+  ShieldCheck,
+  UserCog,
+  UsersRound,
+} from 'lucide-react';
 import { APP_ROUTES } from '@/config/routes';
 
 export const adminNavigationGroups = [
@@ -16,8 +26,29 @@ export const adminNavigationGroups = [
     ],
   },
   {
+    title: 'Tài khoản',
+    description: 'Admin và user',
+    items: [
+      { to: APP_ROUTES.admins, label: 'Quản lý admin', icon: UserCog },
+      { to: APP_ROUTES.users, label: 'Quản lý user', icon: UsersRound },
+    ],
+  },
+  {
+    title: 'Nội dung',
+    description: 'Post và report',
+    items: [
+      { to: APP_ROUTES.posts, label: 'Quản lý post', icon: MessageSquareText },
+      { to: APP_ROUTES.postReports, label: 'Report post', icon: Flag },
+    ],
+  },
+  {
     title: 'Super admin',
     description: 'API hệ thống',
     items: [{ to: APP_ROUTES.superAdminApi, label: 'API console', icon: ServerCog }],
+  },
+  {
+    title: 'Giám sát',
+    description: 'Lịch sử thao tác',
+    items: [{ to: APP_ROUTES.adminAuditLogs, label: 'Audit logs', icon: FileClock }],
   },
 ] as const;

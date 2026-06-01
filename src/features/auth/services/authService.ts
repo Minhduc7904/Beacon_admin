@@ -5,6 +5,7 @@ import type {
   AdminLogoutRequest,
   CurrentAdminResponse,
   RefreshTokenRequest,
+  UpdateCurrentAdminRequest,
 } from '@/features/auth/types';
 import { unwrapApiResponse } from '@/services/apiError';
 import { httpClient, refreshAuthTokens } from '@/services/httpClient';
@@ -23,6 +24,11 @@ export const authService = {
 
   me: async () => {
     const response = await httpClient.get<ApiResponse<CurrentAdminResponse>>(API_ENDPOINTS.adminAuth.me);
+    return unwrapApiResponse(response.data);
+  },
+
+  updateMe: async (payload: UpdateCurrentAdminRequest) => {
+    const response = await httpClient.patch<ApiResponse<CurrentAdminResponse>>(API_ENDPOINTS.adminAuth.updateMe, payload);
     return unwrapApiResponse(response.data);
   },
 

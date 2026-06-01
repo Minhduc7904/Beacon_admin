@@ -2,11 +2,18 @@ import { createSlice } from '@reduxjs/toolkit';
 import { ERROR_CODES, getErrorMessageByCode } from '@/config/errorCodes';
 import { authTokenStorage } from '@/features/auth/helpers/authTokenStorage';
 import { authService } from '@/features/auth/services/authService';
-import type { AdminAuthResponse, AdminLoginRequest, AuthUser, CurrentAdminResponse } from '@/features/auth/types';
+import type {
+  AdminAuthResponse,
+  AdminLoginRequest,
+  AuthUser,
+  CurrentAdminResponse,
+  UpdateCurrentAdminRequest,
+} from '@/features/auth/types';
 import { createNotifyThunk } from '@/features/notify-toast/helpers/createNotifyThunk';
 import type { ApiErrorPayload } from '@/services/apiTypes';
 
 type AuthStatus = 'idle' | 'loading' | 'authenticated' | 'unauthenticated';
+type RequestStatus = 'idle' | 'loading' | 'succeeded' | 'failed';
 
 type AuthState = {
   accessToken: string | null;
@@ -15,7 +22,11 @@ type AuthState = {
   user: AuthUser | null;
   permissions: string[];
   status: AuthStatus;
+  currentAdminStatus: RequestStatus;
+  currentAdminMutationStatus: RequestStatus;
   error: ApiErrorPayload | null;
+  currentAdminError: ApiErrorPayload | null;
+  currentAdminMutationError: ApiErrorPayload | null;
 };
 
 const storedAccessToken = authTokenStorage.getAccessToken();
@@ -29,7 +40,11 @@ const initialState: AuthState = {
   user: null,
   permissions: [],
   status: storedAccessToken ? 'authenticated' : 'unauthenticated',
+  currentAdminStatus: 'idle',
+  currentAdminMutationStatus: 'idle',
   error: null,
+  currentAdminError: null,
+  currentAdminMutationError: null,
 };
 
 export const loginAdmin = createNotifyThunk<AdminAuthResponse, AdminLoginRequest>(
@@ -58,7 +73,15 @@ export const fetchCurrentAdmin = createNotifyThunk<CurrentAdminResponse, void>(
   'auth/fetchCurrentAdmin',
   () => authService.me(),
   {
-    successMessage: 'Lấy thông tin admin thành công.',
+    showSuccessNotify: false,
+  },
+);
+
+export const updateCurrentAdmin = createNotifyThunk<CurrentAdminResponse, UpdateCurrentAdminRequest>(
+  'auth/updateCurrentAdmin',
+  (payload) => authService.updateMe(payload),
+  {
+    successMessage: 'Cập nhật thông tin admin thành công.',
   },
 );
 
@@ -98,17 +121,37 @@ const authSlice = createSlice({
         state.error = action.payload ?? getUnknownErrorPayload();
       })
       .addCase(fetchCurrentAdmin.pending, (state) => {
-        state.status = 'loading';
-        state.error = null;
+        state.currentAdminStatus = 'loading';
+        state.currentAdminError = null;
       })
       .addCase(fetchCurrentAdmin.fulfilled, (state, action) => {
         state.status = 'authenticated';
+        state.currentAdminStatus = 'succeeded';
         state.user = mapCurrentAdminToUser(action.payload);
         state.permissions = action.payload.permissions;
+        state.currentAdminError = null;
       })
       .addCase(fetchCurrentAdmin.rejected, (state, action) => {
         state.status = state.accessToken ? 'authenticated' : 'unauthenticated';
-        state.error = action.payload ?? getUnknownErrorPayload();
+        state.currentAdminStatus = 'failed';
+        state.currentAdminError = action.payload ?? getUnknownErrorPayload();
+      })
+      .addCase(updateCurrentAdmin.pending, (state) => {
+        state.currentAdminMutationStatus = 'loading';
+        state.currentAdminMutationError = null;
+      })
+      .addCase(updateCurrentAdmin.fulfilled, (state, action) => {
+        state.status = 'authenticated';
+        state.currentAdminMutationStatus = 'succeeded';
+        state.currentAdminStatus = 'succeeded';
+        state.user = mapCurrentAdminToUser(action.payload);
+        state.permissions = action.payload.permissions;
+        state.currentAdminError = null;
+        state.currentAdminMutationError = null;
+      })
+      .addCase(updateCurrentAdmin.rejected, (state, action) => {
+        state.currentAdminMutationStatus = 'failed';
+        state.currentAdminMutationError = action.payload ?? getUnknownErrorPayload();
       });
   },
 });
@@ -120,7 +163,11 @@ const applyAuthResponse = (state: AuthState, payload: AdminAuthResponse) => {
   state.user = mapAuthResponseToUser(payload);
   state.permissions = payload.permissions;
   state.status = 'authenticated';
+  state.currentAdminStatus = 'idle';
+  state.currentAdminMutationStatus = 'idle';
   state.error = null;
+  state.currentAdminError = null;
+  state.currentAdminMutationError = null;
   authTokenStorage.persistTokens(payload);
 };
 
@@ -131,7 +178,11 @@ const clearAuthState = (state: AuthState) => {
   state.user = null;
   state.permissions = [];
   state.status = 'unauthenticated';
+  state.currentAdminStatus = 'idle';
+  state.currentAdminMutationStatus = 'idle';
   state.error = null;
+  state.currentAdminError = null;
+  state.currentAdminMutationError = null;
 };
 
 const getUnknownErrorPayload = (): ApiErrorPayload => ({
