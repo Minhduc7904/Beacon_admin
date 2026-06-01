@@ -3,6 +3,7 @@ import adminAuditLogsReducer from '@/features/admin-audit-logs/store/adminAuditL
 import adminsReducer from '@/features/admins/store/adminsSlice';
 import adminLayoutReducer from '@/features/admin-layout/store/adminLayoutSlice';
 import authReducer from '@/features/auth/store/authSlice';
+import healthChecksReducer from '@/features/health-checks/store/healthChecksSlice';
 import notifyToastReducer from '@/features/notify-toast/store/notifyToastSlice';
 import permissionsReducer from '@/features/permissions/store/permissionsSlice';
 import postReportsReducer from '@/features/post-reports/store/postReportsSlice';
@@ -18,6 +19,7 @@ export const store = configureStore({
     admins: adminsReducer,
     adminLayout: adminLayoutReducer,
     auth: authReducer,
+    healthChecks: healthChecksReducer,
     notifyToast: notifyToastReducer,
     permissions: permissionsReducer,
     postReports: postReportsReducer,

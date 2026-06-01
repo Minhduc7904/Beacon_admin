@@ -26,6 +26,12 @@ export const API_ENDPOINTS = {
     list: '/v1/admin/audit-logs',
     detail: (id: string) => `/v1/admin/audit-logs/${id}`,
   },
+  healthChecks: {
+    server: '/v1/health',
+    backend: '/v1/health/live',
+    database: '/v1/health/db',
+    minio: '/v1/health/minio',
+  },
   permissions: {
     list: '/v1/admin/permissions',
     groups: '/v1/admin/permissions/groups',
